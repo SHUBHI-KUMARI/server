@@ -1,0 +1,26 @@
+name: my_first_ci
+on:
+  pill_request:
+  push:
+    branches:[main]
+
+jobs:
+  ci_jobs:
+    runs-on: ubantu-latest
+    defaults:
+        run:
+          working-directory: server
+
+
+      steps:
+        -name: Load Virtual Machine
+        uses: action/checkout@v4 
+
+        -name: Setup Node env
+        uses: actions/setup-node@v4 
+
+        -name: Tnstall Dependency 
+        run: npm i 
+
+        -name: Run Index File
+        run: node index.js
